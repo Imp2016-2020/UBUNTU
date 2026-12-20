@@ -1,0 +1,49 @@
+﻿@model UBUNTU.Models.RequestItem
+@{
+    ViewData["Title"] = "Request Assistance";
+}
+
+<div class="container mt-4">
+    <h2>Request Clothes, Assistive Devices, or Baby Items</h2>
+    <hr />
+    <form asp-action="Request" method="post" class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Category" class="form-label"></label>
+            <select asp-for="Category" class="form-select" asp-items="Html.GetEnumSelectList<UBUNTU.Models.DonationCategory>()"></select>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="NeededItem" class="form-label"></label>
+            <input asp-for="NeededItem" class="form-control" placeholder="e.g., Baby clothes, Walker" />
+            <span asp-validation-for="NeededItem" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="SizeOrAge" class="form-label"></label>
+            <input asp-for="SizeOrAge" class="form-control" placeholder="e.g., Newborn, 2 years, Adult" />
+            <span asp-validation-for="SizeOrAge" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="RecipientName" class="form-label"></label>
+            <input asp-for="RecipientName" class="form-control" />
+            <span asp-validation-for="RecipientName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="ContactEmail" class="form-label"></label>
+            <input asp-for="ContactEmail" class="form-control" />
+            <span asp-validation-for="ContactEmail" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="DeliveryAddress" class="form-label"></label>
+            <input asp-for="DeliveryAddress" class="form-control" />
+        </div>
+
+        <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-success">Submit Request</button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </form>
+</div>

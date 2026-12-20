@@ -1,0 +1,38 @@
+﻿@model IEnumerable<UBUNTU.Models.Donation>
+@{
+    ViewData["Title"] = "Available Donations";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Available Donations</h2>
+        <div>
+            <a asp-action="Create" class="btn btn-primary">+ Donate Item</a>
+            <a asp-action="Request" class="btn btn-success">Request Item</a>
+        </div>
+    </div>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Size / Age</th>
+                <th>Condition</th>
+                <th>Location</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Category</td>
+                    <td>@item.ItemDescription</td>
+                    <td>@item.SizeOrAge</td>
+                    <td>@item.Condition</td>
+                    <td>@item.Location</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

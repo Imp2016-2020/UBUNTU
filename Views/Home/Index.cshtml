@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Home - UBUNTU";
+}
+
+<div class="hero-section text-center py-5 bg-primary text-white rounded-3 mb-4">
+    <div class="container">
+        <h1 class="display-4 fw-bold">UBUNTU</h1>
+        <p class="lead">"I am because we are." Connecting unused items with families and individuals in need.</p>
+        <div class="mt-4">
+            <a asp-controller="Donations" asp-action="Create" class="btn btn-light btn-lg me-2">Donate Items</a>
+            <a asp-controller="Donations" asp-action="Request" class="btn btn-outline-light btn-lg">Request Assistance</a>
+        </div>
+    </div>
+</div>
+
+<div class="row text-center mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h3 class="card-title text-primary">👕 Unused Clothes</h3>
+                <p class="card-text">Donate clean, gently used clothing for children and adults to keep dignity and warmth alive.</p>
+                <a asp-controller="Donations" asp-action="Create" class="btn btn-outline-primary">Donate Clothes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h3 class="card-title text-success">🦽 Assistive Devices</h3>
+                <p class="card-text">Pass on wheelchairs, walkers, crutches, hearing aids, or mobility equipment to people living with disabilities.</p>
+                <a asp-controller="Donations" asp-action="Create" class="btn btn-outline-success">Donate Device</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h3 class="card-title text-danger">👶 Newborn to Toddler</h3>
+                <p class="card-text">Provide baby clothes, blankets, bottles, and nappies to parents in need for their newborns and toddlers.</p>
+                <a asp-controller="Donations" asp-action="Create" class="btn btn-outline-danger">Donate Baby Items</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+﻿@model UBUNTU.Models.Donation
+@{
+    ViewData["Title"] = "Donate an Item";
+}
+
+<div class="container mt-4">
+    <h2>Donate Clothes, Assistive Devices, or Baby Items</h2>
+    <hr />
+    <form asp-action="Create" method="post" class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Category" class="form-label"></label>
+            <select asp-for="Category" class="form-select" asp-items="Html.GetEnumSelectList<UBUNTU.Models.DonationCategory>()"></select>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="ItemDescription" class="form-label"></label>
+            <input asp-for="ItemDescription" class="form-control" placeholder="e.g., 2 winter jackets, folding wheelchair" />
+            <span asp-validation-for="ItemDescription" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Condition" class="form-label"></label>
+            <input asp-for="Condition" class="form-control" placeholder="New / Gently Used / Good" />
+            <span asp-validation-for="Condition" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="SizeOrAge" class="form-label"></label>
+            <input asp-for="SizeOrAge" class="form-control" placeholder="e.g., 6-18 months, Adult Medium, Youth" />
+            <span asp-validation-for="SizeOrAge" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="DonorName" class="form-label"></label>
+            <input asp-for="DonorName" class="form-control" />
+            <span asp-validation-for="DonorName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="DonorEmail" class="form-label"></label>
+            <input asp-for="DonorEmail" class="form-control" />
+            <span asp-validation-for="DonorEmail" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Location" class="form-label"></label>
+            <input asp-for="Location" class="form-control" placeholder="Suburb / Drop-off center" />
+        </div>
+
+        <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-primary">Submit Donation</button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </form>
+</div>
